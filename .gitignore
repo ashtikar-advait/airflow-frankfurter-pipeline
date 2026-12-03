@@ -1,0 +1,9 @@
+.env
+__pycache__/
+logs/*
+!logs/.gitkeep
+config/*
+!config/.gitkeep
+plugins/*
+!plugins/.gitkeep
+postgres-db-volume/
