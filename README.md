@@ -97,4 +97,32 @@ Because Docker isolates the network, you must connect differently depending on y
 | Stop & wipe all data | `docker compose down -v` |
 | Check status | `docker compose ps` |
 | View scheduler logs | `docker compose logs -f airflow-scheduler` |
+> ⚠️ `docker compose down -v` deletes the PostgreSQL data volume. Use it only when you intentionally want to erase the stored database data.
+
+---
+## 🔐 GitHub Safety
+
+Commit `.env.example`, but **do not commit `.env`**. A simple `.gitignore` should include:
+
+```gitignore
+.env
+logs/
+__pycache__/
+*.pyc
+postgres-db-volume/
 ```
+
+The `.env.example` can contain:
+
+```env
+AIRFLOW_UID=50000
+FERNET_KEY=
+```
+
+---
+
+## 🎯 Next Step
+
+Once Airflow is running, place your Python DAG file in the `dags/` folder, create the PostgreSQL connection in the Airflow UI, and trigger the DAG.
+
+**Configure → Start → Connect → Build → Run.** Happy learning! 🐍
